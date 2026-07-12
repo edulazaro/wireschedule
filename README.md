@@ -1,6 +1,8 @@
+![Wireschedule](art/banner.png)
+
 # Wireschedule
 
-Self-hosted meeting scheduler for Laravel — a lightweight, on-brand alternative to Calendly. Availability is defined in config, bookings live in your own database, and the UI is a Livewire component you drop anywhere. Part of the `wire*` family: themeable through the shared `data-wire-theme` attribute, visually coherent with [wiremodal](https://github.com/edulazaro/wiremodal), [wiretoast](https://github.com/edulazaro/wiretoast), [wirecookies](https://github.com/edulazaro/wirecookies) and [wirebug](https://github.com/edulazaro/wirebug).
+Self-hosted meeting scheduler for Laravel, a lightweight on-brand alternative to Calendly. Availability is defined in config, bookings live in your own database, and the UI is a Livewire component you drop anywhere. Part of the `wire*` family: themeable through the shared `data-wire-theme` attribute, visually coherent with [wiremodal](https://github.com/edulazaro/wiremodal), [wiretoast](https://github.com/edulazaro/wiretoast), [wirecookies](https://github.com/edulazaro/wirecookies) and [wirebug](https://github.com/edulazaro/wirebug).
 
 ## Requirements
 
@@ -49,24 +51,18 @@ php artisan vendor:publish --tag=wireschedule-config
 
 ```php
 'timezone' => 'Europe/Madrid',      // organiser timezone
-'calendar' => 'local',              // 'local' now; 'google' is the phase-2 provider
 'ask' => ['phone' => true, 'notes' => true],
-'notify' => ['to' => null],         // organiser email notified on each booking
+'notify' => ['to' => null],         // organiser email notified on each booking (null = no notice)
 'events' => [
     'demo' => [
         'label' => 'Demo',
         'duration' => 30, 'buffer' => 0, 'days_ahead' => 21, 'min_notice' => 120,
         'availability' => [
-            1 => [['10:00','14:00'], ['16:00','18:00']],  // Mon
-            // 1 = Monday ... 7 = Sunday
+            1 => [['10:00','14:00'], ['16:00','18:00']],  // 1 = Monday ... 7 = Sunday
         ],
     ],
 ],
 ```
-
-## Remote calendar (phase 2)
-
-The scheduler talks to a calendar through the `CalendarProvider` contract. The default `local` provider needs nothing external. A future `google` provider will implement `busy()` (read Google Calendar freebusy to hide already-busy times) and `push()` (create the event with a Meet link on booking), bound in the service provider without touching the rest of the package.
 
 ## Reading bookings
 
@@ -80,6 +76,15 @@ $booking->booker;   // polymorphic: who booked (User, ... or null for guests)
 ## Events
 
 - `wireschedule-booked` is dispatched on the Livewire component after a successful booking (with the `id`), so the host app can toast or track it.
+
+## Sponsors
+
+Wireschedule is supported by the following sponsors. Thank you for keeping it growing:
+
+<p>
+  <a href="https://kenodo.com"><img src="art/logo-kenodo.png" width="24" alt="Kenodo"></a>&nbsp;<a href="https://kenodo.com">Kenodo</a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://andorradev.com"><img src="art/logo-andorradev.png" width="24" alt="AndorraDev"></a>&nbsp;<a href="https://andorradev.com">AndorraDev</a>
+</p>
 
 ## Author
 
