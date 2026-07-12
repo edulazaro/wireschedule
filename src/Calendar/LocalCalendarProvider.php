@@ -6,9 +6,9 @@ use EduLazaro\WireSchedule\Contracts\CalendarProvider;
 use EduLazaro\WireSchedule\Models\Booking;
 
 /**
- * Proveedor por defecto: no hay calendario externo. La disponibilidad sale del
- * config y las reservas de la propia BD, así que no hay nada "ocupado" fuera y
- * nada que empujar hacia afuera.
+ * Default provider: no external calendar. Availability comes from config and
+ * bookings from the database, so there is nothing "busy" outside and nothing
+ * to push out.
  */
 class LocalCalendarProvider implements CalendarProvider
 {

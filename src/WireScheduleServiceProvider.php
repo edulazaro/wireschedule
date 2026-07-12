@@ -15,8 +15,8 @@ class WireScheduleServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(__DIR__ . '/../config/wireschedule.php', 'wireschedule');
 
-        // Proveedor de calendario intercambiable. Por ahora solo 'local';
-        // 'google' se enchufará aquí en fase 2 sin tocar el resto.
+        // Swappable calendar provider. Only 'local' is bundled; others can be
+        // plugged in here without touching the rest of the package.
         $this->app->bind(CalendarProvider::class, function () {
             return match (config('wireschedule.calendar', 'local')) {
                 default => new LocalCalendarProvider(),
@@ -32,7 +32,7 @@ class WireScheduleServiceProvider extends ServiceProvider
 
         Livewire::component('wireschedule::scheduler', Scheduler::class);
 
-        // Azúcar: <x-wireschedule event="demo" /> renderiza el componente Livewire.
+        // Sugar: <x-wireschedule event="demo" /> renders the Livewire component.
         Blade::component('wireschedule::components.wireschedule', 'wireschedule');
 
         $this->publishes([

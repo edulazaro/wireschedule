@@ -13,13 +13,13 @@ return new class extends Migration
 
             $table->string('event_type', 64)->index();
 
-            // Quién reserva.
+            // Who booked.
             $table->string('name');
             $table->string('email');
             $table->string('phone', 40)->nullable();
             $table->text('notes')->nullable();
 
-            // El hueco reservado (guardado en UTC) y la zona del visitante.
+            // The booked slot (stored in UTC) and the visitor timezone.
             $table->dateTime('starts_at');
             $table->dateTime('ends_at');
             $table->string('timezone', 64);
@@ -27,17 +27,17 @@ return new class extends Migration
 
             $table->string('status', 20)->default('confirmed')->index();
 
-            // Quién reserva, si está autenticado (respeta el morph map). null = invitado.
+            // Who booked, if authenticated (respects the morph map). null = guest.
             $table->nullableMorphs('booker');
 
-            // Id del evento en el calendario externo (Google, etc.), cuando se sincronice.
+            // Event id in an external calendar, when synced.
             $table->string('remote_event_id', 191)->nullable();
 
             $table->json('meta')->nullable();
 
             $table->timestamps();
 
-            // Evita doble reserva del mismo hueco para el mismo tipo de reunión.
+            // Prevents double-booking the same slot for the same meeting type.
             $table->unique(['event_type', 'starts_at']);
         });
     }

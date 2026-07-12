@@ -1,6 +1,6 @@
-/* Wireschedule — agendador embebible. Markup semántico (.ws-*), sin Tailwind.
-   El look se aplica con data-wire-theme en <html>, igual que el resto de la
-   familia wire*. 11 temas incluidos abajo. */
+/* Wireschedule, embeddable scheduler. Semantic markup (.ws-*), no Tailwind.
+   The look is applied with data-wire-theme on <html>, like the rest of the
+   wire* family. 11 themes included below. */
 
 .ws-root {
     --ws-fg: #111827;
@@ -77,30 +77,30 @@
 .ws-done-when { font-size: 0.95rem; font-weight: 600; margin: 0 0 0.35rem; text-transform: capitalize; color: var(--ws-fg); }
 .ws-done-sub { font-size: 0.85rem; color: var(--ws-muted); margin: 0; }
 
-/* ================= TEMAS (data-wire-theme) ================= */
+/* ================= THEMES (data-wire-theme) ================= */
 
-/* studio — Crowd: gris-900, redondeo de sus inputs (rounded-md), anillo al foco */
+/* studio: gray-900, matches app inputs (rounded-md), focus ring */
 [data-wire-theme="studio"] .ws-root { --ws-fg:#111827; --ws-muted:#6b7280; --ws-line:#e5e7eb; --ws-accent:#111827; --ws-accent-fg:#ffffff; --ws-radius:6px; --ws-surface:#ffffff; }
 [data-wire-theme="studio"] .ws-input { border-color:#e5e7eb; }
 [data-wire-theme="studio"] .ws-input:hover { border-color:#d1d5db; }
 [data-wire-theme="studio"] .ws-input:focus { border-color:#111827; box-shadow: 0 0 0 1px #111827; }
 
-/* chatgpt — verde teal */
+/* chatgpt: teal green */
 [data-wire-theme="chatgpt"] .ws-root { --ws-fg:#0d0d0d; --ws-muted:#8e8ea0; --ws-line:#e5e5e5; --ws-accent:#10a37f; --ws-accent-fg:#ffffff; --ws-radius:12px; --ws-surface:#ffffff; }
 
-/* claude — crema + terracota */
+/* claude: cream + terracotta */
 [data-wire-theme="claude"] .ws-root { --ws-fg:#1a1a1a; --ws-muted:#6b6b6b; --ws-line:rgba(26,26,26,0.14); --ws-accent:#c96442; --ws-accent-fg:#ffffff; --ws-radius:10px; --ws-surface:#faf9f5; }
 
-/* minimal — sky, sin redondeo */
+/* minimal: sky, no rounding */
 [data-wire-theme="minimal"] .ws-root { --ws-fg:#0f172a; --ws-muted:#64748b; --ws-line:#e5e7eb; --ws-accent:#0ea5e9; --ws-accent-fg:#ffffff; --ws-radius:0; --ws-surface:#ffffff; }
 
-/* soft — índigo, muy redondeado */
+/* soft: indigo, very rounded */
 [data-wire-theme="soft"] .ws-root { --ws-fg:#1e293b; --ws-muted:#64748b; --ws-line:#e2e8f0; --ws-accent:#6366f1; --ws-accent-fg:#ffffff; --ws-radius:12px; --ws-surface:#ffffff; }
 
-/* megaflow — azul */
+/* megaflow: blue */
 [data-wire-theme="megaflow"] .ws-root { --ws-fg:#111827; --ws-muted:#6b7280; --ws-line:rgba(0,0,0,0.1); --ws-accent:#3b82f6; --ws-accent-fg:#ffffff; --ws-radius:8px; --ws-surface:#ffffff; }
 
-/* brutalist — negro, bordes gruesos y sombra dura */
+/* brutalist: black, thick borders and hard shadow */
 [data-wire-theme="brutalist"] .ws-root { --ws-fg:#0a0a0a; --ws-muted:#525252; --ws-line:#0a0a0a; --ws-accent:#0a0a0a; --ws-accent-fg:#ffffff; --ws-radius:4px; --ws-surface:#ffffff; }
 [data-wire-theme="brutalist"] .ws-date,
 [data-wire-theme="brutalist"] .ws-slot,
@@ -108,16 +108,16 @@
 [data-wire-theme="brutalist"] .ws-submit { border-width: 2px; box-shadow: 3px 3px 0 0 #0a0a0a; }
 [data-wire-theme="brutalist"] .ws-submit:hover { opacity: 1; box-shadow: 5px 5px 0 0 #0a0a0a; }
 
-/* glass — superficie translúcida */
+/* glass: translucent surface */
 [data-wire-theme="glass"] .ws-root { --ws-fg:#0f172a; --ws-muted:#475569; --ws-line:rgba(15,23,42,0.18); --ws-accent:#0f172a; --ws-accent-fg:#ffffff; --ws-radius:10px; --ws-surface:rgba(255,255,255,0.6); }
 
-/* neon — panel oscuro, glow cian */
+/* neon: dark panel, cyan glow */
 [data-wire-theme="neon"] .ws-root { --ws-fg:#22d3ee; --ws-muted:#7dd3fc; --ws-line:rgba(34,211,238,0.35); --ws-accent:#22d3ee; --ws-accent-fg:#0a0a12; --ws-radius:4px; --ws-surface:#0a0a12; }
 [data-wire-theme="neon"] .ws-date.is-active,
 [data-wire-theme="neon"] .ws-slot.is-active { box-shadow: 0 0 14px rgba(34,211,238,0.6); }
 
-/* synthwave — púrpura oscuro, magenta */
+/* synthwave: dark purple, magenta */
 [data-wire-theme="synthwave"] .ws-root { --ws-fg:#ff5cf4; --ws-muted:rgba(255,255,255,0.65); --ws-line:rgba(255,0,255,0.4); --ws-accent:#ff00ff; --ws-accent-fg:#ffffff; --ws-radius:0; --ws-surface:#1a0033; }
 
-/* gradient — acento violeta */
+/* gradient: violet accent */
 [data-wire-theme="gradient"] .ws-root { --ws-fg:#4c1d95; --ws-muted:#7c3aed; --ws-line:rgba(139,92,246,0.25); --ws-accent:#7c3aed; --ws-accent-fg:#ffffff; --ws-radius:12px; --ws-surface:#ffffff; }

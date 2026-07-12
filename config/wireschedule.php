@@ -2,41 +2,39 @@
 
 return [
 
-    // Zona horaria del organizador. La disponibilidad de abajo se interpreta
-    // en esta zona; al visitante se le muestra en la suya y se guarda en UTC.
+    // Organiser timezone. The availability below is interpreted in this zone;
+    // the visitor sees it in theirs and everything is stored in UTC.
     'timezone' => 'Europe/Madrid',
 
-    // Tabla donde se guardan las reservas.
+    // Table where bookings are stored.
     'table' => 'wireschedule_bookings',
 
-    // Proveedor de calendario para leer/escribir huecos.
-    //   'local'  -> disponibilidad por config + reservas de esta BD (MVP).
-    //   'google' -> Google Calendar API (fase 2, aún no incluido).
+    // Availability source. 'local' uses this config plus the bookings table.
     'calendar' => 'local',
 
-    // Campos opcionales que se piden en el formulario.
+    // Optional fields asked in the form.
     'ask' => [
         'phone' => true,
         'notes' => true,
     ],
 
-    // A quién avisar de cada nueva reserva (email del organizador). null = no avisa.
+    // Organiser email notified on each new booking. null = no notification.
     'notify' => [
         'to' => null,
     ],
 
-    // Tipos de reunión. La clave se usa en <x-wireschedule event="demo" />.
+    // Meeting types. The key is used in <x-wireschedule event="demo" />.
     'events' => [
 
         'demo' => [
-            'label' => 'Demo de Crowd Legal',
-            'duration' => 30,     // minutos por reunión
-            'buffer' => 0,        // minutos de descanso entre reuniones
-            'days_ahead' => 21,   // hasta cuántos días se puede reservar
-            'min_notice' => 120,  // antelación mínima en minutos
+            'label' => 'Demo',
+            'duration' => 30,     // minutes per meeting
+            'buffer' => 0,        // minutes of rest between meetings
+            'days_ahead' => 21,   // how far ahead bookings are allowed
+            'min_notice' => 120,  // minimum notice in minutes
 
-            // Disponibilidad semanal (1 = lunes ... 7 = domingo).
-            // Cada día, una lista de rangos [desde, hasta] en formato HH:MM.
+            // Weekly availability (1 = Monday ... 7 = Sunday).
+            // Each day, a list of [from, to] ranges in HH:MM format.
             'availability' => [
                 1 => [['10:00', '14:00'], ['16:00', '18:00']],
                 2 => [['10:00', '14:00'], ['16:00', '18:00']],

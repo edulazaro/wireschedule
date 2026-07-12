@@ -5,7 +5,7 @@
      }">
 
     @if($done)
-        {{-- Confirmación --}}
+        {{-- Confirmation --}}
         <div class="ws-done">
             <div class="ws-done-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -23,7 +23,7 @@
         @if(count($dates) === 0)
             <p class="ws-empty">{{ __('wireschedule::wireschedule.no_slots') }}</p>
         @else
-            {{-- Fechas --}}
+            {{-- Dates --}}
             <div class="ws-dates" role="tablist">
                 @foreach($dates as $d)
                     @php $c = \Carbon\CarbonImmutable::parse($d)->locale(app()->getLocale()); @endphp
@@ -36,7 +36,7 @@
                 @endforeach
             </div>
 
-            {{-- Huecos --}}
+            {{-- Slots --}}
             <div class="ws-slots">
                 @forelse($slots as $s)
                     <button type="button" wire:key="s-{{ $s['starts_at'] }}" wire:click="selectSlot('{{ $s['starts_at'] }}')"
@@ -49,7 +49,7 @@
             </div>
             @error('selectedSlot') <p class="ws-error">{{ $message }}</p> @enderror
 
-            {{-- Formulario (al elegir hueco) --}}
+            {{-- Form (once a slot is picked) --}}
             @if($selectedSlot)
                 <form wire:submit="book" class="ws-form">
                     <div class="ws-field">

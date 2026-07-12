@@ -6,23 +6,23 @@ use Carbon\CarbonImmutable;
 use EduLazaro\WireSchedule\Models\Booking;
 
 /**
- * Calcula los huecos libres de un tipo de reunión a partir de la disponibilidad
- * declarada en config, restando las reservas ya existentes en la BD.
+ * Computes the free slots of a meeting type from the availability declared in
+ * config, subtracting the bookings already in the database.
  *
- * Toda la disponibilidad se interpreta en la zona del organizador ($orgTz);
- * los huecos se devuelven con su etiqueta (hora local del organizador) y sus
- * marcas starts_at/ends_at en UTC listas para guardar.
+ * All availability is interpreted in the organiser timezone ($orgTz); slots are
+ * returned with their label (organiser local time) and their starts_at/ends_at
+ * marks in UTC ready to store.
  */
 class SlotGenerator
 {
     public function __construct(
-        protected array $event,        // config del tipo de evento
-        protected string $orgTz,       // zona horaria del organizador
-        protected string $eventType,   // clave del tipo (para filtrar reservas)
+        protected array $event,        // event type config
+        protected string $orgTz,       // organiser timezone
+        protected string $eventType,   // type key (to filter bookings)
     ) {
     }
 
-    /** Fechas (Y-m-d) con al menos un hueco libre, hasta days_ahead. */
+    /** Dates (Y-m-d) with at least one free slot, up to days_ahead. */
     public function availableDates(): array
     {
         $daysAhead = (int) ($this->event['days_ahead'] ?? 14);
@@ -43,7 +43,7 @@ class SlotGenerator
     }
 
     /**
-     * Huecos libres de una fecha concreta.
+     * Free slots of a given date.
      * @return array<int, array{label:string, starts_at:string, ends_at:string}>
      */
     public function slotsForDate(string $date): array
@@ -86,7 +86,7 @@ class SlotGenerator
         return $slots;
     }
 
-    /** Comprueba que un hueco (starts_at en UTC) sigue libre. */
+    /** Checks that a slot (starts_at in UTC) is still free. */
     public function isFree(string $startsAtUtc): bool
     {
         return ! Booking::query()
@@ -96,7 +96,7 @@ class SlotGenerator
             ->exists();
     }
 
-    /** Marcas (Y-m-d H:i UTC) ya reservadas ese día. */
+    /** Keys (Y-m-d H:i UTC) already booked on that day. */
     protected function bookedKeys(string $date): array
     {
         $dayStart = CarbonImmutable::parse("$date 00:00", $this->orgTz)->utc();

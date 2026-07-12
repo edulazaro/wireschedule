@@ -12,15 +12,15 @@ use Livewire\Component;
 
 class Scheduler extends Component
 {
-    /** Tipo de reunión (clave en config wireschedule.events). */
+    /** Meeting type (key in the wireschedule.events config). */
     #[Locked]
     public string $event = 'demo';
 
-    /** Zona horaria del visitante (se detecta en el navegador). */
+    /** Visitor timezone (detected in the browser). */
     public string $tz = '';
 
     public ?string $selectedDate = null;
-    public ?string $selectedSlot = null;   // starts_at en UTC (Y-m-d H:i:s)
+    public ?string $selectedSlot = null;   // starts_at in UTC (Y-m-d H:i:s)
 
     public string $name = '';
     public string $email = '';
@@ -54,7 +54,7 @@ class Scheduler extends Component
         );
     }
 
-    /** Zona efectiva del visitante (fallback a la del organizador). */
+    /** Effective visitor timezone (falls back to the organiser's). */
     protected function visitorTz(): string
     {
         return $this->tz ?: config('wireschedule.timezone', 'UTC');
@@ -71,7 +71,7 @@ class Scheduler extends Component
         $this->selectedSlot = $startsAtUtc;
     }
 
-    /** Validación en vivo de nombre y email al salir del campo. */
+    /** Live validation of name and email on blur. */
     public function updated(string $property): void
     {
         if (in_array($property, ['name', 'email'], true)) {
@@ -97,7 +97,7 @@ class Scheduler extends Component
         $event = $this->eventConfig();
         $duration = (int) ($event['duration'] ?? 30);
 
-        // Reconfirma que el hueco sigue libre (evita carreras).
+        // Re-check the slot is still free (avoids races).
         if (! $this->generator()->isFree($this->selectedSlot)) {
             $this->addError('selectedSlot', __('wireschedule::wireschedule.slot_taken'));
             $this->selectedSlot = null;
@@ -126,7 +126,7 @@ class Scheduler extends Component
 
         $booking->save();
 
-        // Empuja al calendario externo si hay proveedor que escriba.
+        // Push to the external calendar if a writing provider is bound.
         if ($remoteId = app(CalendarProvider::class)->push($booking)) {
             $booking->update(['remote_event_id' => $remoteId]);
         }
@@ -148,17 +148,24 @@ class Scheduler extends Component
         $whenVisitor = $booking->starts_at->copy()->setTimezone($booking->timezone)
             ->locale(app()->getLocale())->isoFormat('dddd D MMMM YYYY, HH:mm') . " ({$booking->timezone})";
 
-        // Confirmación a quien reserva.
+        // Confirmation to whoever booked.
         Mail::raw(
-            "Tu reunión está confirmada.\n\n{$whenVisitor}\n\nSi necesitas cambiarla, responde a este correo.",
-            fn ($m) => $m->to($booking->email)->subject('Reserva confirmada')
+            __('wireschedule::wireschedule.mail_confirmed_body', ['when' => $whenVisitor]),
+            fn ($m) => $m->to($booking->email)->subject(__('wireschedule::wireschedule.mail_confirmed_subject'))
         );
 
-        // Aviso al organizador.
+        // Notice to the organiser.
         if ($to = config('wireschedule.notify.to')) {
             Mail::raw(
-                "Nueva reserva ({$booking->event_type})\n\n{$booking->name} <{$booking->email}>\n{$booking->phone}\n{$whenOrg}\n\n{$booking->notes}",
-                fn ($m) => $m->to($to)->subject('Nueva reserva: ' . $booking->name)
+                __('wireschedule::wireschedule.mail_notice_body', [
+                    'type' => $booking->event_type,
+                    'name' => $booking->name,
+                    'email' => $booking->email,
+                    'phone' => $booking->phone,
+                    'when' => $whenOrg,
+                    'notes' => $booking->notes,
+                ]),
+                fn ($m) => $m->to($to)->subject(__('wireschedule::wireschedule.mail_notice_subject', ['name' => $booking->name]))
             );
         }
     }

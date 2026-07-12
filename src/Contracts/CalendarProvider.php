@@ -5,24 +5,24 @@ namespace EduLazaro\WireSchedule\Contracts;
 use EduLazaro\WireSchedule\Models\Booking;
 
 /**
- * Puente hacia un calendario externo. El proveedor 'local' no hace nada
- * (la disponibilidad sale del config y las reservas de la BD). Un proveedor
- * 'google' futuro implementará busy() leyendo freebusy y push() creando el
- * evento con enlace de Meet, sin tocar el resto del paquete.
+ * Bridge to an external calendar. The 'local' provider does nothing:
+ * availability comes from config and bookings from the database. Alternative
+ * providers can read busy times and push events without touching the rest of
+ * the package.
  */
 interface CalendarProvider
 {
     /**
-     * Marcas UTC (Y-m-d H:i) ocupadas en el calendario externo dentro del rango,
-     * para descartarlas de los huecos. El proveedor local devuelve [].
+     * UTC keys (Y-m-d H:i) that are busy in the external calendar within the
+     * range, to drop them from the free slots. The local provider returns [].
      *
      * @return array<string, true>
      */
     public function busy(string $fromUtc, string $toUtc): array;
 
     /**
-     * Crea el evento en el calendario externo al confirmar una reserva y
-     * devuelve su id remoto (o null si el proveedor no escribe).
+     * Creates the event in the external calendar when a booking is confirmed
+     * and returns its remote id (or null if the provider does not write).
      */
     public function push(Booking $booking): ?string;
 }
