@@ -121,3 +121,6 @@
 
 /* gradient: violet accent */
 [data-wire-theme="gradient"] .ws-root { --ws-fg:#4c1d95; --ws-muted:#7c3aed; --ws-line:rgba(139,92,246,0.25); --ws-accent:#7c3aed; --ws-accent-fg:#ffffff; --ws-radius:12px; --ws-surface:#ffffff; }
+
+/* toxic: swamp dark, lime accent, dark always */
+[data-wire-theme="toxic"] .ws-root { --ws-fg:#ecfccb; --ws-muted:rgba(217,249,157,0.62); --ws-line:rgba(163,230,53,0.18); --ws-accent:#a3e635; --ws-accent-fg:#0c1317; --ws-radius:12px; --ws-surface:#111b20; }
