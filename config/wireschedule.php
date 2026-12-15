@@ -33,6 +33,12 @@ return [
             'days_ahead' => 21,   // how far ahead bookings are allowed
             'min_notice' => 120,  // minimum notice in minutes
 
+            // Optional: the slots that start before 'slots_before' can only be
+            // booked until 'until' of the day before, so a morning is settled by
+            // the previous afternoon. The rest keep min_notice. Null to turn it off.
+            // 'day_before' => ['slots_before' => '14:00', 'until' => '14:00'],
+            'day_before' => null,
+
             // Weekly availability (1 = Monday ... 7 = Sunday).
             // Each day, a list of [from, to] ranges in HH:MM format.
             'availability' => [

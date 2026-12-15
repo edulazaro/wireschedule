@@ -57,6 +57,8 @@ php artisan vendor:publish --tag=wireschedule-config
     'demo' => [
         'label' => 'Demo',
         'duration' => 30, 'buffer' => 0, 'days_ahead' => 21, 'min_notice' => 120,
+        // Optional: slots before 14:00 can only be booked until 14:00 of the day before
+        'day_before' => ['slots_before' => '14:00', 'until' => '14:00'],
         'availability' => [
             1 => [['10:00','14:00'], ['16:00','18:00']],  // 1 = Monday ... 7 = Sunday
         ],

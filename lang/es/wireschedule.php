@@ -10,7 +10,7 @@ return [
     'notes' => 'Cuéntanos brevemente tu caso (opcional)',
     'confirm' => 'Confirmar reserva',
     'confirming' => 'Reservando...',
-    'slot_taken' => 'Ese hueco se acaba de ocupar. Elige otro, por favor.',
+    'slot_taken' => 'Ese hueco ya no está disponible. Elige otro, por favor.',
     'confirmed_title' => '¡Reserva confirmada!',
     'confirmed_sub' => 'Te hemos enviado los detalles a :email.',
 

@@ -97,8 +97,9 @@ class Scheduler extends Component
         $event = $this->eventConfig();
         $duration = (int) ($event['duration'] ?? 30);
 
-        // Re-check the slot is still free (avoids races).
-        if (! $this->generator()->isFree($this->selectedSlot)) {
+        // Re-check the slot is still offered: free (avoids races), and still within
+        // the notice and the day_before rule for a page left open for a while.
+        if (! $this->generator()->isBookable($this->selectedSlot)) {
             $this->addError('selectedSlot', __('wireschedule::wireschedule.slot_taken'));
             $this->selectedSlot = null;
             return;

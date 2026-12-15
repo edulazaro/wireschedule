@@ -10,7 +10,7 @@ return [
     'notes' => 'Tell us briefly about your case (optional)',
     'confirm' => 'Confirm booking',
     'confirming' => 'Booking...',
-    'slot_taken' => 'That slot was just taken. Please pick another one.',
+    'slot_taken' => 'That slot is no longer available. Please pick another one.',
     'confirmed_title' => 'Booking confirmed!',
     'confirmed_sub' => 'We sent the details to :email.',
 
