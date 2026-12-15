@@ -78,8 +78,24 @@ jobs:
                     $minPhp = $packageMinPhp;
                 }
 
+                // The ceiling is the newest PHP that Laravel runs its own CI on
+                // for that branch. Laravel declares no upper bound, but a new PHP
+                // can break it: on 8.6, Laravel 11 and 12 throw as soon as a
+                // session starts, because their session handlers lack methods
+                // 8.6 asks for. If the file cannot be read, there is no ceiling.
+                $maxPhp = null;
+                $laravelCi = @file_get_contents("https://raw.githubusercontent.com/laravel/framework/{$major}.x/.github/workflows/tests.yml");
+                if ($laravelCi !== false && preg_match_all("/\bphp:\s*\[?([\d.,\s]+)/", $laravelCi, $found)) {
+                    $tested = preg_split("/[\s,]+/", implode(",", $found[1]), -1, PREG_SPLIT_NO_EMPTY);
+                    usort($tested, "version_compare");
+                    $maxPhp = end($tested) ?: null;
+                }
+
                 foreach ($phpVersions as $php) {
                     if (version_compare($php, $minPhp, "<")) {
+                        continue;
+                    }
+                    if ($maxPhp !== null && version_compare($php, $maxPhp, ">")) {
                         continue;
                     }
 
